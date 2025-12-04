@@ -1,16 +1,51 @@
-# React + Vite
+📘 Blockchain-Based Attendance Ledger
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+A tamper-evident attendance tracking system built with a lightweight blockchain.
 
-Currently, two official plugins are available:
+🚀 Overview
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+This project is a simple web application that stores student attendance using a custom blockchain implemented in JavaScript.
+Each attendance entry is saved as a hashed block linked to the previous block, forming a chain where any tampering becomes instantly detectable.
 
-## React Compiler
+It serves as a clean, educational demonstration of core blockchain concepts—immutability, hashing, and data integrity—without the complexity of networks, nodes, or smart contracts.
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+🧠 Key Features
 
-## Expanding the ESLint configuration
+Blockchain-Backed Records
+Each attendance entry contains a timestamp, student details, and the hash of the previous block.
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+Tamper-Evident Design
+Modifying any record breaks the hash chain and is immediately detected during verification.
+
+Spreadsheet-Style UI
+A simple, React-based interface to add entries and view the block ledger.
+
+Chain Verification
+One-click validation to verify the integrity of the entire chain.
+
+Local Storage Persistence
+All blockchain data is stored in the browser for quick demos and testing.
+
+🏗️ Tech Stack
+
+React + Vite — frontend & UI
+
+JavaScript — custom blockchain implementation
+
+Browser Crypto API — SHA-256 hashing
+
+LocalStorage — data persistence
+
+CSS / Tailwind (optional) — styling
+
+📦 How It Works
+
+Every attendance entry is converted into a Block object.
+
+The block’s hash is generated from its data + timestamp + previous block’s hash.
+
+Blocks are appended to the chain, forming a linked ledger.
+
+Altering any row changes its hash, breaking the entire chain.
+
+Verification recomputes hashes and checks if the chain is valid.
